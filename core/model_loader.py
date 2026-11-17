@@ -1,13 +1,13 @@
 import json
 import joblib
 import streamlit as st
-import svm_ids  # noqa: F401  (nécessaire pour recharger WeightedSVC)
-from core.config import MODELS_DIR, MODEL_FILES
+import svm_ids  # noqa: F401  (required to unpickle WeightedSVC)
+from core.config import MODELS_DIR, MODEL_FILE
 
 
 @st.cache_resource
-def load_model(display_name: str):
-    return joblib.load(MODELS_DIR / MODEL_FILES[display_name])
+def load_model():
+    return joblib.load(MODELS_DIR / MODEL_FILE)
 
 
 @st.cache_data

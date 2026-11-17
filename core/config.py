@@ -5,21 +5,26 @@ MODELS_DIR = ROOT / "models"
 ASSETS_DIR = ROOT / "assets"
 DATA_DIR = ROOT / "data"
 
-APP_NAME = "IDS-SVM"
-APP_SUBTITLE = "Network intrusion detection"
-AUTHOR = "Prénom NOM"            # à personnaliser
-SUPERVISOR = "Pr. Prénom NOM"    # à personnaliser
+# --- Identity (edit freely) ---
+APP_TITLE = "Network Intrusion Detection"
+UNIVERSITY = "Cadi Ayyad University"
+AUTHOR = "Network Intrusion Detection"
 YEAR = "2026-2027"
+LOGO_CANDIDATES = [ASSETS_DIR / n for n in ("UCA.png", "logo_universite.png", "logo.png")]
+APP_SUBTITLE = "Academic cybersecurity project"
+LOGO_WIDTH =200
 
-LOGO_LEFT = ASSETS_DIR / "UCA1.png"
-LOGO_RIGHT = ASSETS_DIR / "logo_laboratoire.png"
-LOGO_SIDEBAR = ASSETS_DIR / "logo_sidebar.png"
-
-MODEL_FILES = {
-    "SVM – manual hyperparameters": "ids_manual_svm.joblib",
-    "SVM – CSBO optimisation": "ids_csbo_svm.joblib",
-}
+# --- Model: a single model, loaded automatically ---
+MODEL_FILE = "ids_manual_svm.joblib"
+THRESHOLD = 0.0                      # fixed internal decision threshold
 COST_FN, COST_FP = 10, 1
+
+# --- Shown on the "About the project" tab only (keep in sync with MODEL_FILE) ---
+REFERENCE = {
+    "hyperparameters": "C = 80.89 · gamma = 0.0774 · 110 selected features · attack weight = 3.63",
+    "metrics": [("Attack recall", "0.719"), ("Precision", "0.966"), ("Accuracy", "0.826"),
+                ("Missed attacks (FN)", "3,605"), ("False alarms (FP)", "325")],
+}
 
 COLUMNS = [
     'duration', 'protocol_type', 'service', 'flag',
