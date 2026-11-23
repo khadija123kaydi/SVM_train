@@ -8,6 +8,7 @@ from core.model_loader import load_model, load_feature_columns
 from core.preprocessing import prepare
 from core.theme import PALETTE
 from core.ui import show_plot, show_df, section
+from core.config import FEATURES, THRESHOLD, MODEL_ACCURACY, MODEL_PRECISION, MODEL_RECALL
 
 STATE = "analysis"
 CHUNK = 2000
@@ -43,7 +44,7 @@ def _confidence(margin):
                   labels=["Low", "Medium", "High"]).astype(str)
 
 
-def _kpi(col, label, value, accent=False):
+def _kpi(col, label, value, accent=False): #-- affiche  carte qui contient resultat d'analyse 
     cls = "kpi kpi-accent" if accent else "kpi"
     col.markdown(f'<div class="{cls}"><div class="kpi-label">{label}</div>'
                  f'<div class="kpi-value">{value}</div></div>', unsafe_allow_html=True)
@@ -71,6 +72,26 @@ def render_results():
     _kpi(k[1], "Normal", fmt(n - a))
     _kpi(k[2], "Attacks", fmt(a), accent=True)
     _kpi(k[3], "Alert rate", f"{100 * a / n:.1f} %")
+    st.write("")
+
+    # --- Performances du modèle ---
+    perf = {"Metric": ["Accuracy", "Precision (attacks)", "Recall (attacks)"],
+            "performance": [f"{MODEL_ACCURACY} %", f"{MODEL_PRECISION} %",
+                                       f"{MODEL_RECALL} %"]}
+    if "label" in df.columns:
+        y_true = df["label"].astype(str).str.strip().str.lower().ne("normal")
+        y_pred = df["prediction"].eq("Attack")
+        tp = int((y_true & y_pred).sum())
+        tn = int((~y_true & ~y_pred).sum())
+        fp = int((~y_true & y_pred).sum())
+        fn = int((y_true & ~y_pred).sum())
+        perf["This file"] = [
+            f"{100 * (tp + tn) / n:.1f} %",
+            f"{100 * tp / (tp + fp):.1f} %" if (tp + fp) else "n/a",
+            f"{100 * tp / (tp + fn):.1f} %" if (tp + fn) else "n/a",
+        ]
+    st.markdown("**Model performance**")
+    show_df(pd.DataFrame(perf))
     st.write("")
 
     left, right = st.columns([1, 2], gap="large")

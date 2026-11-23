@@ -5,7 +5,8 @@ import streamlit as st
 from core.config import FEATURES, NUMERIC
 from core.model_loader import load_feature_columns
 from core.preprocessing import read_flow_file
-from core.presets import DEFAULT_RECORD, SCENARIOS, scenario_record
+from core.presets import DEFAULT_RECORD
+# , SCENARIOS, scenario_record
 from core.ui import show_df
 
 MAX_ROWS = 50_000
@@ -47,19 +48,19 @@ def upload():
     return df, up.name
 
 
-def paste():
-    st.caption("One connection per line, values separated by commas, with or without a header line.")
-    text = st.text_area("Records", height=180, key="paste_text", label_visibility="collapsed",
-                        placeholder="0,tcp,http,SF,232,8153,0,0,0,...")
-    if not text.strip():
-        return None, None
-    try:
-        df = _finalise(read_flow_file(io.StringIO(text.strip())))
-    except Exception as e:
-        st.error(str(e))
-        return None, None
-    _preview(df)
-    return df, "Pasted records"
+# def paste():
+#     st.caption("One connection per line, values separated by commas, with or without a header line.")
+#     text = st.text_area("Records", height=180, key="paste_text", label_visibility="collapsed",
+#                         placeholder="0,tcp,http,SF,232,8153,0,0,0,...")
+#     if not text.strip():
+#         return None, None
+#     try:
+#         df = _finalise(read_flow_file(io.StringIO(text.strip())))
+#     except Exception as e:
+#         st.error(str(e))
+#         return None, None
+#     _preview(df)
+#     return df, "Pasted records"
 
 
 KEY_FIELDS = [
@@ -109,16 +110,16 @@ def manual():
     return pd.DataFrame([rec]), "Manual entry"
 
 
-def scenarios():
-    names = st.multiselect("Select the examples to test", list(SCENARIOS),
-                           default=list(SCENARIOS), key="scen_sel")
-    if not names:
-        return None, None
-    show_df(pd.DataFrame({"Scenario": names,
-                          "Description": [SCENARIOS[n]["description"] for n in names]}))
-    rows = []
-    for n in names:
-        r = scenario_record(n)
-        r["label"] = SCENARIOS[n]["label"]
-        rows.append(r)
-    return pd.DataFrame(rows), "Attack scenarios"
+# def scenarios():
+#     names = st.multiselect("Select the examples to test", list(SCENARIOS),
+#                            default=list(SCENARIOS), key="scen_sel")
+#     if not names:
+#         return None, None
+#     show_df(pd.DataFrame({"Scenario": names,
+#                           "Description": [SCENARIOS[n]["description"] for n in names]}))
+#     rows = []
+#     for n in names:
+#         r = scenario_record(n)
+#         r["label"] = SCENARIOS[n]["label"]
+#         rows.append(r)
+#     return pd.DataFrame(rows), "Attack scenarios"

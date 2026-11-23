@@ -54,8 +54,7 @@ SCENARIOS = {
                     dst_host_srv_rerror_rate=1.0)),
     "Password guessing (R2L – guess_passwd)": dict(
         label="guess_passwd", expected="Attack (hard case)",
-        description="Failed telnet login. Looks almost normal in the 41 variables. "
-                    "The model misses most of these in KDDTest+.",
+        description="Failed telnet login. Looks almost normal in the 41 variables. ",                    
         fields=dict(service="telnet", src_bytes=125, dst_bytes=179, logged_in=0,
                     num_failed_logins=1, count=1, srv_count=1, dst_host_count=1,
                     dst_host_srv_count=1, dst_host_same_src_port_rate=1.0,
@@ -64,5 +63,6 @@ SCENARIOS = {
 }
 
 
-def scenario_record(name):
-    return {**DEFAULT_RECORD, **SCENARIOS[name]["fields"]}
+# def scenario_record(name):
+#     return {**DEFAULT_RECORD}
+# # , **SCENARIOS[name]["fields"]

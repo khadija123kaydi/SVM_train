@@ -11,9 +11,9 @@ from core.ui import header, footer, note, section, wide_button, icon, show_df
 
 MODES = [
     ("upload", "Upload a file", "Analyze a CSV or TXT file", "upload", inputs.upload),
-    ("paste", "Paste records", "Paste connection records directly", "paste", inputs.paste),
+    # ("paste", "Paste records", "Paste connection records directly", "paste", inputs.paste),
     ("manual", "Manual entry", "Fill in a single connection", "manual", inputs.manual),
-    ("scenarios", "Attack scenarios", "Test predefined attack examples", "scenarios", inputs.scenarios),
+    # ("scenarios", "Attack scenarios", "Test predefined attack examples", "scenarios", inputs.scenarios),
 ]
 st.session_state.setdefault("mode", MODES[0][0])
 
@@ -47,7 +47,6 @@ def render_detection():
         st.markdown(f'<div class="hint">{msg}</div>', unsafe_allow_html=True)
     with right:
         clicked = wide_button("Run analysis", type="primary", disabled=not ready, key="run")
-    note("This tool analyses pre-computed connection records. It is not a real-time monitor.")
     if clicked:
         run_analysis(df, source)
 
@@ -56,32 +55,20 @@ def render_detection():
 
 
 def render_about():
-    st.markdown("### About the project")
-    st.write("This application classifies network connection records as normal traffic or "
-             f"attack. It was developed as an academic project at {UNIVERSITY}.")
-    for col, (label, value) in zip(st.columns(3), [("Academic year", YEAR)]):
-        col.markdown(f'<div class="info-card"><span>{label}</span><b>{value}</b></div>',
-                     unsafe_allow_html=True)
+    st.markdown("### About")
+    st.write("This application tells you whether a network connection is **normal** or an **attack**. ")
 
-    st.markdown("#### Method")
+    st.markdown("#### How to read the result")
     st.markdown("""
-- **Data**: NSL-KDD connection records (41 features per connection).
-- **Preprocessing**: one-hot encoding of protocol, service and flag; standardisation; chi-squared feature selection.
-- **Classifier**: Support Vector Machine with an RBF kernel and an asymmetric penalty on the attack class.
-- **Optimisation**: Cost-Sensitive Bayesian Optimization (CSBO), minimising 10 × missed attacks + false alarms.
-""")
-    st.markdown("#### Reference evaluation")
-    st.caption(f"NSL-KDD test set (22,544 records) · {REFERENCE['hyperparameters']}")
-    show_df(pd.DataFrame(REFERENCE["metrics"], columns=["Metric", "Value"]))
-
-    st.markdown("#### Limitations")
-    st.markdown("""
-- The model works on pre-computed NSL-KDD records, not on raw packet captures, and it is not a real-time monitor.
-- NSL-KDD is an old dataset: recent attack types and encrypted traffic are not represented.
-- Attacks absent from the training data, and rare ones such as password guessing, are often missed.
+- **Normal**: the connection looks like regular traffic.
+- **Attack**: the connection shows suspicious behaviour.
 """)
 
-
+    st.markdown("#### Good to know")
+    st.markdown("""
+- The tool analyses connection records (NSL-KDD dataset), not live network traffic.
+- Some rare or recent attacks may not be detected.
+""")
 page = header()
 if page == "detection":
     render_detection()

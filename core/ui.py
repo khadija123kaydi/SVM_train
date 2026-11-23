@@ -48,11 +48,12 @@ def _nav_button(label, icon_code, **kw):
 
 
 def header():
-    """Flat top bar: logo | title | navigation. Returns the active page id."""
+    """Two-tier header: institutional strip + main bar. Returns active page id."""
     st.session_state.setdefault("page", "detection")
     logo = _logo_path()
+
     with st.container(key="app_header"):
-        c1, c2, c3 = st.columns([1.6, 4, 3.4], vertical_alignment="center")
+        c1, c2, c3 = st.columns([1, 3.6, 4.4], vertical_alignment="center")
         with c1:
             if logo:
                 st.image(str(logo), width=LOGO_WIDTH)
@@ -61,7 +62,8 @@ def header():
                             unsafe_allow_html=True)
         with c2:
             st.markdown(f'<div class="hdr-title"><div class="app-title">{APP_TITLE}</div>'
-                        f'<div class="app-sub">{APP_SUBTITLE}</div></div>', unsafe_allow_html=True)
+                        f'<div class="app-sub">{APP_SUBTITLE}</div></div>',
+                        unsafe_allow_html=True)
         with c3:
             with st.container(key="navwrap"):
                 for col, (pid, label, ico) in zip(st.columns(len(NAV)), NAV):
@@ -69,8 +71,8 @@ def header():
                     with col:
                         _nav_button(label, ico, key=f"nav_{'on' if on else 'off'}_{pid}",
                                     on_click=_go, args=(pid,))
-    return st.session_state["page"]
 
+    return st.session_state["page"]
 
 def footer():
     st.markdown(f'<div class="footer">{UNIVERSITY} · {APP_TITLE} · {YEAR}</div>',

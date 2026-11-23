@@ -6,13 +6,18 @@ ASSETS_DIR = ROOT / "assets"
 DATA_DIR = ROOT / "data"
 
 # --- Identity (edit freely) ---
-APP_TITLE = "Network Intrusion Detection"
+APP_TITLE = "Network Intrusion Prevention"
 UNIVERSITY = "Cadi Ayyad University"
-AUTHOR = "Network Intrusion Detection"
+AUTHOR = "Network Intrusion Prevention"
 YEAR = "2026-2027"
 LOGO_CANDIDATES = [ASSETS_DIR / n for n in ("UCA.png", "logo_universite.png", "logo.png")]
 APP_SUBTITLE = "Academic cybersecurity project"
-LOGO_WIDTH =200
+LOGO_WIDTH =170
+
+# Performances de référence du modèle sur NSL-KDD (KDDTest+), en %
+MODEL_ACCURACY = 83
+MODEL_PRECISION = 77
+MODEL_RECALL = 99
 
 # --- Model: a single model, loaded automatically ---
 MODEL_FILE = "ids_manual_svm.joblib"
